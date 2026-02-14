@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReplyKit</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M452.128 337.899V394.368C452.128 443.349 412.416 483.055 363.429 483.055H307.782C299.76 483.055 295.003 492.026 299.504 498.666L361.063 589.48L511.556 814.149L517.497 823.018C519.353 825.789 522.469 827.453 525.805 827.453H600.611C603.432 827.453 606.122 826.261 608.018 824.171L617.108 814.149L913.276 487.649C919.105 481.223 914.546 470.93 905.869 470.93H770.657C762.173 470.93 757.543 461.029 762.984 454.518L965.286 212.412C970.727 205.901 966.097 196 957.612 196H675.678C671.414 196 667.619 198.704 666.227 202.734L547.185 547.238C544.941 553.733 549.765 560.504 556.637 560.504H640.524C647.586 560.504 652.423 567.627 649.819 574.192L598.894 702.563C596.004 709.847 586.24 711.128 581.569 704.836L477.908 565.197C474.499 560.605 475.646 554.113 480.225 550.687C527.785 515.104 558.567 458.33 558.567 394.368V337.899C558.567 259.531 495.028 196 416.649 196H240.138C132.366 196 45 283.355 45 391.112V632.341C45 736.746 127.015 821.998 230.141 827.201C235.656 827.479 240.138 822.975 240.138 817.453V731.028C240.138 725.505 235.642 721.087 230.154 720.472C185.867 715.512 151.439 677.947 151.439 632.341V391.112C151.439 342.131 191.151 302.425 240.138 302.425H416.649C436.243 302.425 452.128 318.307 452.128 337.899Z" fill="#007BFF"/>
+                    <path d="M829.215 618.067C825.506 612.883 817.958 612.445 813.675 617.167L736.064 702.726C732.901 706.213 732.599 711.434 735.338 715.263L812.602 823.271C814.48 825.895 817.508 827.453 820.735 827.453H959.551C967.688 827.453 972.419 818.252 967.684 811.634L829.215 618.067Z" fill="#007BFF"/>
+                </svg>
+                <span>ReplyKit</span>
+            </div>
+            <div class="header-settings-container">
+                <div class="dropdown">
+                    <button id="menu-settings-btn" class="icon-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div id="settings-dropdown-content" class="dropdown-content hidden">
+                        <a href="#" id="opt-edit-signature"><i class="fas fa-pen-nib"></i> Modifier la signature</a>
+                        <a href="#" id="opt-import-profile"><i class="fas fa-file-import"></i> Importer un profil</a>
+                        <a href="#" id="opt-export-profile"><i class="fas fa-file-export"></i> Exporter le profil complet</a>
+                        <hr>
+                        <a href="#" id="opt-delete-profile" class="text-danger"><i class="fas fa-user-slash"></i> Réinitialiser ReplyKit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <aside id="snippet-list-container">
+            <div class="controls-area">
+                <input type="text" id="search-input" placeholder="🔍 Rechercher un modèle..." class="search-input">
+                <button id="new-snippet-btn" class="action-btn primary-btn full-width-btn">
+                    <i class="fas fa-plus"></i> Nouveau Snippet
+                </button>
+                <div class="import-export-actions">
+                    <button id="export-all-btn" class="action-btn default-btn" title="Tout exporter">
+                        <i class="fas fa-file-export"></i> Exporter
+                    </button>
+                    <button id="import-btn" class="action-btn default-btn" title="Importer des snippets">
+                        <i class="fas fa-file-import"></i> Importer
+                    </button>
+                    <input type="file" id="import-file-input" style="display: none;" accept=".json">
+                </div>
+            </div>
+
+            <ul id="snippet-list">
+<!--                Snippet List -->
+            </ul>
+        </aside>
+        <div id="main-area" class="main-box card hidden">
+            <main class="">
+
+                <div id="view-area">
+                    <div class="view-header">
+                        <h2 id="view-title">Titre du Snippet</h2>
+                        <div class="view-actions-top">
+                            <button id="copy-action-btn" class="action-btn primary-btn"><i class="fas fa-copy"></i> Copier le Contenu</button>
+                            <button id="email-action-btn" class="action-btn primary-btn"><i class="fas fa-envelope"></i> Ouvrir dans Gmail</button>
+                            <button id="share-snippet-btn" class="action-btn default-btn"><i class="fas fa-share-alt"></i> Partager</button>
+                            <button type="button" id="edit-snippet-btn" class="action-btn edit-btn"><i class="fas fa-edit"></i> Modifier</button>
+                            <button type="button" id="delete-snippet-btn-view" class="action-btn danger-btn"><i class="fas fa-trash"></i> Effacer</button>
+                        </div>
+                    </div>
+
+                    <div id="email-view-details">
+                        <p><strong>À :</strong> <span id="view-to"></span></p>
+                        <p><strong>CC :</strong> <span id="view-cc"></span></p>
+                        <p><strong>Objet (Preview) :</strong> <span id="view-subject"></span></p>
+                    </div>
+
+                    <p><strong>Contenu (Preview) :</strong></p>
+                    <div class="preview-output" id="view-preview">
+                        </div>
+                </div>
+
+
+                <div id="editor-area" class="hidden">
+                    <h2 id="editor-title">Créer un Nouveau Snippet</h2>
+
+                    <form id="snippet-form">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="snippet-name">Nom du Snippet :</label>
+                                <input type="text" id="snippet-name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="snippet-type">Type :</label>
+                                <select id="snippet-type">
+                                    <option value="text">Snippet (Texte simple à copier)</option>
+                                    <option value="email">Modèle E-mail</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="email-fields" class="conditional-fields hidden-fields">
+                            <div class="form-grid-email">
+                                <div class="form-group">
+                                    <label for="email-to">Destinataires (À - Séparés par des virgules) :</label>
+                                    <textarea id="email-to" rows="2" placeholder="exemple@domaine.com"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email-cc">Copie Carbone (CC - Séparés par des virgules) :</label>
+                                    <textarea id="email-cc" rows="2" placeholder="copie@domaine.com"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email-subject">Objet de l'E-mail :</label>
+                                <input type="text" id="email-subject">
+                            </div>
+                        </div>
+
+                        <div class="form-group large-group">
+                            <label for="snippet-body">Contenu du Snippet / Corps de l'E-mail :</label>
+                            <textarea id="snippet-body" rows="15" placeholder="Bonjour [[Nom]],... [date+15j jj/mm/aa]"></textarea>
+                            <small>Raccourcis: `[[Variable]]`, `[date jj/mm/aaaa]`, `[date+Xj|m|a aa-mm]`.</small>
+                        </div>
+
+                        <div class="actions-group">
+                            <button type="submit" id="save-snippet-btn" class="action-btn primary-btn large-btn"><i class="fas fa-save"></i> Sauvegarder</button>
+                            <button type="button" id="cancel-edit-btn" class="action-btn default-btn large-btn"><i class="fas fa-times"></i> Annuler</button>
+                        </div>
+                    </form>
+                </div>
+
+            </main>
+        </div>
+
+        <div id="welcome-message" class="main-message">
+            <h2>Bienvenue dans votre Gestionnaire de Snippets !</h2>
+            <p>Cliquez sur "Nouveau Snippet" ou sélectionnez un modèle à gauche pour commencer.</p>
+        </div>
+
+    </div>
+
+    <div id="settings-modal" class="modal-overlay hidden-modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h3>Configuration de la Signature</h3>
+            <div class="signature-editor-container">
+                <div id="step-1-design" class="signature-step">
+                    <label>Étape 1 : Choisissez un style</label>
+                    <div class="design-grid">
+                        <div class="design-option active" data-style="horizontal">
+                            <svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="64" y="291" width="441" height="442" rx="30" fill="#D9D9D9"/>
+                            <line x1="563" y1="272" x2="563" y2="752" stroke="#343A40" stroke-width="30" stroke-linecap="round"/>
+                            <path d="M630 340C626.022 340 622.206 338.42 619.393 335.607C616.58 332.794 615 328.978 615 325C615 321.022 616.58 317.206 619.393 314.393C622.206 311.58 626.022 310 630 310C633.817 310 637.633 310 641.45 310C710.15 310 778.85 310 847.55 310C851.367 310 855.183 310 859 310C862.978 310 866.794 311.58 869.607 314.393C872.42 317.206 874 321.022 874 325C874 328.978 872.42 332.794 869.607 335.607C866.794 338.42 862.978 340 859 340C855.183 340 851.367 340 847.55 340C778.85 340 710.15 340 641.45 340C637.633 340 633.817 340 630 340Z" fill="#D9D9D9"/>
+                            <path d="M630 408C626.022 408 622.206 406.42 619.393 403.607C616.58 400.794 615 396.978 615 393C615 389.022 616.58 385.206 619.393 382.393C622.206 379.58 626.022 378 630 378C635.25 378 640.5 378 645.75 378C740.25 378 834.75 378 929.25 378C934.5 378 939.75 378 945 378C948.978 378 952.794 379.58 955.607 382.393C958.42 385.206 960 389.022 960 393C960 396.978 958.42 400.794 955.607 403.607C952.794 406.42 948.978 408 945 408C939.75 408 934.5 408 929.25 408C834.75 408 740.25 408 645.75 408C640.5 408 635.25 408 630 408Z" fill="#D9D9D9"/>
+                            <path d="M630 477C626.022 477 622.206 475.42 619.393 472.607C616.58 469.794 615 465.978 615 462C615 458.022 616.58 454.206 619.393 451.393C622.206 448.58 626.022 447 630 447C633.1 447 636.2 447 639.3 447C695.1 447 750.9 447 806.7 447C809.8 447 812.9 447 816 447C819.978 447 823.794 448.58 826.607 451.393C829.42 454.206 831 458.022 831 462C831 465.978 829.42 469.794 826.607 472.607C823.794 475.42 819.978 477 816 477C812.9 477 809.8 477 806.7 477C750.9 477 695.1 477 639.3 477C636.2 477 633.1 477 630 477Z" fill="#D9D9D9"/>
+                            <path d="M630 546C626.022 546 622.206 544.42 619.393 541.607C616.58 538.794 615 534.978 615 531C615 527.022 616.58 523.206 619.393 520.393C622.206 517.58 626.022 516 630 516C635.25 516 640.5 516 645.75 516C740.25 516 834.75 516 929.25 516C934.5 516 939.75 516 945 516C948.978 516 952.794 517.58 955.607 520.393C958.42 523.206 960 527.022 960 531C960 534.978 958.42 538.794 955.607 541.607C952.794 544.42 948.978 546 945 546C939.75 546 934.5 546 929.25 546C834.75 546 740.25 546 645.75 546C640.5 546 635.25 546 630 546Z" fill="#D9D9D9"/>
+                            <path d="M630 615C626.022 615 622.206 613.42 619.393 610.607C616.58 607.794 615 603.978 615 600C615 596.022 616.58 592.206 619.393 589.393C622.206 586.58 626.022 585 630 585C633.817 585 637.633 585 641.45 585C710.15 585 778.85 585 847.55 585C851.367 585 855.183 585 859 585C862.978 585 866.794 586.58 869.607 589.393C872.42 592.206 874 596.022 874 600C874 603.978 872.42 607.794 869.607 610.607C866.794 613.42 862.978 615 859 615C855.183 615 851.367 615 847.55 615C778.85 615 710.15 615 641.45 615C637.633 615 633.817 615 630 615Z" fill="#D9D9D9"/>
+                            <path d="M630 684C626.022 684 622.206 682.42 619.393 679.607C616.58 676.794 615 672.978 615 669C615 665.022 616.58 661.206 619.393 658.393C622.206 655.58 626.022 654 630 654C634.533 654 639.067 654 643.6 654C725.2 654 806.8 654 888.4 654C892.933 654 897.467 654 902 654C905.978 654 909.794 655.58 912.607 658.393C915.42 661.206 917 665.022 917 669C917 672.978 915.42 676.794 912.607 679.607C909.794 682.42 905.978 684 902 684C897.467 684 892.933 684 888.4 684C806.8 684 725.2 684 643.6 684C639.067 684 634.533 684 630 684Z" fill="#D9D9D9"/>
+                            </svg>
+                            <div class="desc">Image | Info</div>
+                        </div>
+                        <div class="design-option" data-style="vertical">
+                            <svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="245" y="637" width="533" height="162" rx="30" fill="#D9D9D9"/>
+                            <path d="M265 254C261.022 254 257.206 252.42 254.393 249.607C251.58 246.794 250 242.978 250 239C250 235.022 251.58 231.206 254.393 228.393C257.206 225.58 261.022 224 265 224C268.817 224 272.633 224 276.45 224C345.15 224 413.85 224 482.55 224C486.367 224 490.183 224 494 224C497.978 224 501.794 225.58 504.607 228.393C507.42 231.206 509 235.022 509 239C509 242.978 507.42 246.794 504.607 249.607C501.794 252.42 497.978 254 494 254C490.183 254 486.367 254 482.55 254C413.85 254 345.15 254 276.45 254C272.633 254 268.817 254 265 254Z" fill="#D9D9D9"/>
+                            <path d="M265 322C261.022 322 257.206 320.42 254.393 317.607C251.58 314.794 250 310.978 250 307C250 303.022 251.58 299.206 254.393 296.393C257.206 293.58 261.022 292 265 292C270.25 292 275.5 292 280.75 292C375.25 292 469.75 292 564.25 292C569.5 292 574.75 292 580 292C583.978 292 587.794 293.58 590.607 296.393C593.42 299.206 595 303.022 595 307C595 310.978 593.42 314.794 590.607 317.607C587.794 320.42 583.978 322 580 322C574.75 322 569.5 322 564.25 322C469.75 322 375.25 322 280.75 322C275.5 322 270.25 322 265 322Z" fill="#D9D9D9"/>
+                            <path d="M265 391C261.022 391 257.206 389.42 254.393 386.607C251.58 383.794 250 379.978 250 376C250 372.022 251.58 368.206 254.393 365.393C257.206 362.58 261.022 361 265 361C268.1 361 271.2 361 274.3 361C330.1 361 385.9 361 441.7 361C444.8 361 447.9 361 451 361C454.978 361 458.794 362.58 461.607 365.393C464.42 368.206 466 372.022 466 376C466 379.978 464.42 383.794 461.607 386.607C458.794 389.42 454.978 391 451 391C447.9 391 444.8 391 441.7 391C385.9 391 330.1 391 274.3 391C271.2 391 268.1 391 265 391Z" fill="#D9D9D9"/>
+                            <path d="M265 460C261.022 460 257.206 458.42 254.393 455.607C251.58 452.794 250 448.978 250 445C250 441.022 251.58 437.206 254.393 434.393C257.206 431.58 261.022 430 265 430C270.25 430 275.5 430 280.75 430C375.25 430 469.75 430 564.25 430C569.5 430 574.75 430 580 430C583.978 430 587.794 431.58 590.607 434.393C593.42 437.206 595 441.022 595 445C595 448.978 593.42 452.794 590.607 455.607C587.794 458.42 583.978 460 580 460C574.75 460 569.5 460 564.25 460C469.75 460 375.25 460 280.75 460C275.5 460 270.25 460 265 460Z" fill="#D9D9D9"/>
+                            <path d="M265 529C261.022 529 257.206 527.42 254.393 524.607C251.58 521.794 250 517.978 250 514C250 510.022 251.58 506.206 254.393 503.393C257.206 500.58 261.022 499 265 499C268.817 499 272.633 499 276.45 499C345.15 499 413.85 499 482.55 499C486.367 499 490.183 499 494 499C497.978 499 501.794 500.58 504.607 503.393C507.42 506.206 509 510.022 509 514C509 517.978 507.42 521.794 504.607 524.607C501.794 527.42 497.978 529 494 529C490.183 529 486.367 529 482.55 529C413.85 529 345.15 529 276.45 529C272.633 529 268.817 529 265 529Z" fill="#D9D9D9"/>
+                            <path d="M265 598C261.022 598 257.206 596.42 254.393 593.607C251.58 590.794 250 586.978 250 583C250 579.022 251.58 575.206 254.393 572.393C257.206 569.58 261.022 568 265 568C269.533 568 274.067 568 278.6 568C360.2 568 441.8 568 523.4 568C527.933 568 532.467 568 537 568C540.978 568 544.794 569.58 547.607 572.393C550.42 575.206 552 579.022 552 583C552 586.978 550.42 590.794 547.607 593.607C544.794 596.42 540.978 598 537 598C532.467 598 527.933 598 523.4 598C441.8 598 360.2 598 278.6 598C274.067 598 269.533 598 265 598Z" fill="#D9D9D9"/>
+                            </svg>
+                            <div class="desc">Infos / Image</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="step-2-fields" class="signature-step hidden">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <button id="back-to-step-1" class="text-btn"><i class="fas fa-arrow-left"></i> Retour</button>
+                        <label class="section-label">Étape 2 : Vos informations</label>
+                        <div style=""></div>
+                    </div>
+                    <div id="signature-fields-container"></div>
+                </div>
+                <hr>
+                <div class="preview-section">
+                    <label class="section-label">Aperçu du résultat :</label>
+                    <div id="live-signature-preview" class="signature-preview-box"></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancel-settings-btn" class="action-btn default-btn">Annuler</button>
+                <button id="save-settings-btn" class="action-btn primary-btn"><i class="fas fa-magic"></i> Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+    <div id="confirm-modal" class="modal-overlay hidden-modal">
+        <div class="modal-content">
+            <h3 id="confirm-modal-title">Confirmation</h3>
+            <p id="confirm-modal-message">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="modal-actions">
+                <button id="confirm-cancel-btn" class="action-btn default-btn">Annuler</button>
+                <button id="confirm-execute-btn" class="action-btn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+    <audio id="notification-sound" src="notify.mp3" preload="auto"></audio>
+
+
+    <script src="notifications.js"></script>
+
+    <script src="script.js"></script>
+
+    <script src="settings.js"></script>
+</body>
+</html>

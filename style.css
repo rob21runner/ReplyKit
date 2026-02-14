@@ -1,0 +1,630 @@
+/* --- Variables et Reset de Base --- */
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --email-color: #e67e22;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-color: #343a40;
+    --border-color: #e9ecef;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* --- Header et Logo --- */
+header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-settings-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.logo svg {
+    height: 2rem;
+    width: 2rem;
+    margin-right: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #7c858d;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.3s ease, color 0.2s;
+}
+
+.icon-btn:hover {
+    transform: rotate(60deg);
+    color: #6c757d;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    position: absolute;
+    right: 0;
+    top: 44px;
+    background-color: white;
+    min-width: 220px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1002;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown-content i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+/* --- Layout Principal --- */
+.container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+/* Colonne de Navigation */
+#snippet-list-container {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Zone Principale */
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: calc(100vh - 143px);
+    overflow-y: auto;
+}
+
+.view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Style des Cartes */
+.card {
+    background-color: var(--card-bg);
+    width: 100%;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+#editor-area {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+#editor-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+/* --- Contrôles et Formulaires --- */
+.controls-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-input {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.import-export-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.import-export-actions .default-btn {
+    width: calc(50% - 3px);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-grid-email {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.conditional-fields {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px dashed var(--primary-color);
+    border-radius: 6px;
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* --- Boutons --- */
+.action-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, opacity 0.2s;
+    font-size: 1rem;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.danger-btn {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.danger-btn:hover {
+    background-color: #c82333;
+}
+
+.edit-btn {
+    background-color: var(--email-color);
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #c06316;
+}
+
+.default-btn {
+    background-color: #f0f0f0;
+}
+
+.default-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.full-width-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.large-btn {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+}
+
+.button-bar {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* --- Liste des Snippets --- */
+#snippet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#snippet-list li {
+    padding: 15px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 5px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+#snippet-list li:hover {
+    background-color: #eaf5ff;
+    border-left-color: var(--primary-color);
+}
+
+#snippet-list li.active {
+    border-left: 5px solid var(--primary-color);
+    background-color: #eaf5ff;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.15);
+}
+
+/* --- Aperçu du Contenu --- */
+.preview-output {
+    background-color: var(--bg-color);
+    border: 1px dashed var(--success-color);
+    padding: 15px;
+    white-space: pre-wrap;
+    margin-top: 10px;
+    border-radius: 6px;
+    min-height: 100px;
+    color: var(--text-color);
+    font: small / 1.5 Arial, Helvetica, sans-serif;
+    line-height: 19.5px;
+}
+
+.placeholder-text {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* --- Classes utilitaires JS --- */
+.hidden {
+    display: none !important;
+}
+
+.hidden-fields {
+    display: none;
+}
+
+.main-message {
+    flex: 1;
+    text-align: center;
+    padding-top: 50px;
+    color: #6c757d;
+}
+
+.main-message h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.action-btn i {
+    margin-right: 8px;
+}
+
+/* ==========================================================
+// STYLES DE NOTIFICATION
+// ========================================================== */
+
+#notification-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+    transition: all 0.4s ease-in-out;
+}
+
+.notification {
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all 0.4s ease-in-out;
+}
+
+/* Styles par type */
+.notification-success {
+    background-color: #28a745;
+}
+.notification-error {
+    background-color: #dc3545;
+}
+.notification-info {
+    background-color: #007bff;
+}
+
+.notification i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.notification span {
+    font-weight: bold;
+}
+
+/* --- Animations --- */
+
+.notification.hide-init {
+    opacity: 0;
+    transform: translateY(100px);
+}
+
+.notification.show {
+    animation-name: slide-in-up;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+    opacity: 1;
+}
+
+@keyframes slide-in-up {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/* 3. Animation de Sortie */
+.notification.hide {
+    animation-name: slide-out-up;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes slide-out-up {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+
+/* ==========================================================
+// STYLES MODALE DE SUPPRESSION (Modal Box)
+// ========================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.hidden-modal {
+    display: none;
+    opacity: 0;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 450px;
+    max-height: 90vh;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transform: translateY(-50px);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.modal-overlay:not(.hidden-modal) .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    color: #dc3545;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.warning-text {
+    font-size: 0.9em;
+    color: #6c757d;
+    font-style: italic;
+    margin-top: -10px;
+    margin-bottom: 30px !important;
+}
+
+.modal-actions button {
+    margin: 0 10px;
+}
+
+.signature-editor-container {
+    max-height: calc(80vh - 10px);
+    overflow-y: auto;
+}
+
+.signature-step.hidden {
+    display: none;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 0.9em;
+    padding: 5px;
+}
+
+.text-btn:hover {
+    text-decoration: underline;
+}
+
+.design-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.design-option {
+    border: solid 1px #D9D9D9;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.design-option:hover {
+    border-color: var(--primary-hover);
+}
+
+.design-option.active {
+    border-color: var(--primary-color);
+}
+
+.design-option svg {
+    width: 100%;
+}
+
+.design-option .desc {
+    margin-top: -35px;
+    margin-bottom: 10px;
+}
+
+.field-row-complex {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.row-options {
+    display: flex;
+    gap: 3px;
+}
+
+.opt-btn {
+    border: 1px solid #ddd;
+    background: #f0f0f0;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.opt-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #0056b3;
+}
+
+.delete-row:hover {
+    background: #dc3545;
+    color: white;
+}
+
